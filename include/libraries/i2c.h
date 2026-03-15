@@ -73,6 +73,7 @@ struct I2C_Base
     struct SignalSemaphore SemIo;
     BPTR SegList;
     APTR I2cHwRegs;
+    APTR PeripheralBase;
 };
 
 #endif /* LIBRARIES_I2C_H */

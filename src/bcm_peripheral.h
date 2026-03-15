@@ -8,7 +8,7 @@
 #include <common/bcm_gpio.h>
 #include <common/bcm_i2c.h>
 
-#define BCM2708_PERI_BASE 0xF2000000
+#define BCM2708_PERI_BASE (i2cBase->PeripheralBase)
 
 #define BCM_GPIO ((volatile tGpioRegs*)(BCM2708_PERI_BASE + 0x200000));
 #define BCM_I2C0 (volatile tI2cRegs*)(BCM2708_PERI_BASE + 0x205000);
