@@ -45,6 +45,13 @@ BYTE AllocI2C(
 	UBYTE ubPinScl = 45;
 	i2cBase->I2cHwRegs = (APTR)pI2c;
 
+	// Abort any stuck transfer left by VC4 (I2CEN 0->1 edge clears TA) and
+	// flush the FIFO.  SendI2C and ReceiveI2C always keep I2CEN=1 in their
+	// CLEAR write, so they never create another 0->1 edge; the stale TX SR
+	// byte from VC4 is therefore never re-armed into the FIFO.
+	wr32le(&pI2c->C, I2C_C_I2CEN | I2C_C_CLEAR_FIFO_ONE_SHOT); // 0->1 edge aborts stuck TA
+	wr32le(&pI2c->S, I2C_S_CLKT | I2C_S_ERR | I2C_S_DONE);
+
 	gpioSetAlternate(pGpio, ubPinSda, GPIO44_AF_I2C0_SDA);
 	gpioSetAlternate(pGpio, ubPinScl, GPIO45_AF_I2C0_SCL);
 	gpioSetPull(pGpio, ubPinSda, GPIO_PULL_OFF);
